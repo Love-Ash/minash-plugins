@@ -1,0 +1,51 @@
+{
+  "name": "minash",
+  "owner": {
+    "name": "Minjae Kwon (Ash)",
+    "url": "https://minash.ai"
+  },
+  "metadata": {
+    "description": "Check PowerPoint slides, trace changes in totals and review disputed answers."
+  },
+  "plugins": [
+    {
+      "name": "archforge",
+      "displayName": "Archforge",
+      "description": "Check PowerPoint files for font fallback, overlapping text, low contrast and footer collisions. Requires the Archforge 1.0.0 CLI. The linter reads the deck locally and reports findings by slide.",
+      "homepage": "https://github.com/Love-Ash/archforge",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Love-Ash/archforge.git",
+        "path": "plugins/archforge",
+        "sha": "2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e"
+      }
+    },
+    {
+      "name": "check-my-totals",
+      "displayName": "Check My Totals",
+      "description": "Compare two small tables pasted into chat to see why a total changed. Check a list of files against your requirements and flag gaps in the evidence.",
+      "homepage": "https://github.com/Love-Ash/check-my-totals",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Love-Ash/check-my-totals.git",
+        "path": "plugins/check-my-totals",
+        "sha": "8be1cdd0205c933bb4bed5faeb63671d5011d5ad"
+      }
+    },
+    {
+      "name": "dont-just-agree",
+      "displayName": "Don't Just Agree",
+      "description": "Recheck a disputed answer against the evidence in your message. See when the original answer holds up, when to correct it and what remains unclear.",
+      "homepage": "https://github.com/Love-Ash/dont-just-agree",
+      "license": "MIT",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Love-Ash/dont-just-agree.git",
+        "path": "plugins/dont-just-agree",
+        "sha": "41b3fc1d934f106fe27b629989e5e895eef5b130"
+      }
+    }
+  ]
+}

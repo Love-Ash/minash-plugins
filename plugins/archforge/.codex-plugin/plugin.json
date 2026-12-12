@@ -1,0 +1,59 @@
+{
+  "name": "archforge",
+  "version": "1.0.0",
+  "description": "Check PowerPoint files for font fallback, overlapping text, low contrast and footer collisions. Requires the Archforge 1.0.0 CLI. The linter reads the deck locally and reports findings by slide.",
+  "author": {
+    "name": "Minjae Kwon (Ash)",
+    "url": "https://github.com/Love-Ash"
+  },
+  "homepage": "https://github.com/Love-Ash/archforge",
+  "repository": "https://github.com/Love-Ash/archforge",
+  "license": "MIT",
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "linter",
+    "preflight",
+    "deck",
+    "cjk",
+    "quality-gate"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Archforge",
+    "shortDescription": "Check PowerPoint slides",
+    "longDescription": "Find overlapping text, font fallback in Korean text and content that spills into the footer of a PowerPoint deck. Archforge reports slide numbers and suggests fixes. Before a talk, check for missing speaker notes. Before sharing, locate hidden slides, comments and embedded files. A review leaves the original intact. Requires shell access and the Archforge 1.0.0 CLI. To check text contrast over photos, supply rendered slide images.",
+    "developerName": "Minjae Kwon",
+    "category": "Productivity",
+    "capabilities": [
+      "Check slide layout",
+      "Review speaker notes and transitions",
+      "Locate content before sharing"
+    ],
+    "websiteURL": "https://github.com/Love-Ash/archforge",
+    "supportURL": "https://github.com/Love-Ash/archforge/issues",
+    "defaultPrompt": [
+      "Check this PowerPoint for overlapping text and font fallback. List the slides that need changes.",
+      "Which slides still need speaker notes before I rehearse?",
+      "Before I share this PPTX, flag hidden slides, notes, comments and embedded files without quoting them."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Check deck layout, rehearse a presentation and flag material to review before sharing a PowerPoint file.",
+        "translations": {
+          "ko-KR": {
+            "subtitle": "파워포인트 공유 전 점검",
+            "description": "PPTX를 보내기 전에 한글 글꼴이 바뀌거나 글자가 겹치는 슬라이드를 찾습니다. 본문이 바닥글을 침범한 곳도 슬라이드 번호와 함께 알려줍니다. 발표 연습을 할 때는 노트가 빠진 쪽을, 외부에 공유할 때는 숨긴 슬라이드와 댓글, 포함된 파일을 확인하세요. 검사만 요청하면 원본은 그대로 둡니다. 셸에서 Archforge 1.0.0을 실행할 수 있어야 합니다. 사진 위의 글자 대비를 확인하려면 슬라이드를 이미지로 내보내 함께 제공하세요."
+          }
+        }
+      }
+    }
+  }
+}

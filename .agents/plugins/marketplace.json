@@ -1,0 +1,48 @@
+{
+  "name": "minash",
+  "interface": {
+    "displayName": "Minash Plugins"
+  },
+  "plugins": [
+    {
+      "name": "archforge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/archforge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "check-my-totals",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Love-Ash/check-my-totals.git",
+        "path": "./codex-plugins/check-my-totals",
+        "sha": "8be1cdd0205c933bb4bed5faeb63671d5011d5ad"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "dont-just-agree",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/Love-Ash/dont-just-agree.git",
+        "path": "./codex-plugins/dont-just-agree",
+        "sha": "41b3fc1d934f106fe27b629989e5e895eef5b130"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
