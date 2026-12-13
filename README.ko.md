@@ -2,64 +2,75 @@
 
 <img src="docs/minash.png" alt="Minash Plugins" width="760">
 
-### PPT와 숫자, AI 답변을 검토합니다
+<strong>PPT와 합계, AI 답변을 한 번 더 확인하세요</strong>
 
-[Codex](#codex) · [Claude Code](#claude-code) · [ChatGPT](#chatgpt) · [English](README.md)
+Archforge는 PPT에서 글자가 겹친 곳을 찾고, Check My Totals는 주문표의 어느 행 때문에 합계가 바뀌었는지 짚어줍니다. AI가 답을 바꿨다면 Don’t Just Agree로 어느 쪽이 근거에 맞는지 확인하세요.
+
+[설치 없이 브라우저에서 PPT 검사하기](https://love-ash.github.io/archforge/)
+
+[![3 plugins](https://img.shields.io/badge/plugins-3-b36c08)](docs/sources.md)
+[![4 skills](https://img.shields.io/badge/skills-4-2354b8)](#사용-예시)
+[![Plugin licenses MIT](https://img.shields.io/badge/license-MIT-c64325)](docs/sources.md)
+
+[사용 예시](#사용-예시) · [Codex](#codex) · [Claude Code](#claude-code) · [ChatGPT](#chatgpt) · [English](README.md)
+
+![2번 슬라이드에서 겹친 수치, 합계 차이 200.20의 원인인 주문 한 행, 전체 좌석 점유율 65%를 확인하는 과정](docs/showcase-ko.gif)
+
+<sub>[슬라이드](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/broken.pptx), [주문표](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/raw.csv), [좌석 점유율](https://github.com/Love-Ash/dont-just-agree/blob/main/README.ko.md) 예제를 그림으로 재구성했습니다.</sub>
 
 </div>
 
 ## 사용 예시
 
-<details>
-<summary><img src="docs/archforge.png" width="28" align="absmiddle" alt="">　<strong>Archforge</strong>　PPT 레이아웃 검사</summary>
+### <img src="docs/archforge.png" width="36" align="absmiddle" alt=""> Archforge
 
-파워포인트에서 경고 없이 열리는 슬라이드입니다. 배경에 묻힌 글자와 본문을 가로지르는 선을 Archforge가 어떻게 찾아내는지 보세요.
+> 글자가 겹치는 슬라이드 번호를 알려줘. 원본은 그대로 둬.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Love-Ash/archforge/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/docs/assets/showcase-ko.gif" width="720" alt="예제 슬라이드에서 겹침과 대비 문제를 표시한 화면과 수정한 화면"></p>
+2번 슬라이드에서 영업이익률이 보이시나요? 매출 성장률과 겹쳐서 알아보기 어렵습니다. Archforge는 두 문구가 얼마나 겹치는지 추정합니다.
 
-[브라우저에서 바로 검사하기](https://love-ash.github.io/archforge/) · [저장소](https://github.com/Love-Ash/archforge)
+```text
+W15   슬라이드 2   약 69% 겹침
+      매출 성장률 +18%
+      영업이익률 12.4%
+```
 
-</details>
+두 수치를 나란히 배치한 수정본을 검사하면 이 경고가 사라집니다.
 
-<details>
-<summary><img src="docs/check-my-totals.png" width="28" align="absmiddle" alt="">　<strong>Check My Totals</strong>　합계 차이 추적</summary>
+[원본 PPT](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/broken.pptx) · [수정본 PPT](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/fixed.pptx) · [Archforge 저장소](https://github.com/Love-Ash/archforge)
 
-주문표에서 세 행이 빠졌는데 왜 합계는 한 건만큼 줄었을까요? 금액 칸 하나는 비어 있었고 다른 하나에는 `oops`라고 적혀 있었습니다. 합계에서 빠진 건 두 번째 `A02` 행의 200.20뿐입니다.
+### <img src="docs/check-my-totals.png" width="36" align="absmiddle" alt=""> Check My Totals
 
-<p align="center"><img src="https://raw.githubusercontent.com/Love-Ash/check-my-totals/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/docs/assets/demo.gif" width="720" alt="일곱 행이 네 행으로 줄고 A02 한 행 때문에 합계가 200.20 감소한 주문표"></p>
+> 주문표에서 세 행이 빠졌는데 왜 합계는 딱 200.20만 줄었어?
 
-[주문표 예제 보기](https://github.com/Love-Ash/check-my-totals/blob/main/README.ko.md) · [저장소](https://github.com/Love-Ash/check-my-totals)
+| 주문번호 | 원본 금액 | 수정본 금액 |
+| :--- | ---: | ---: |
+| A02 | 200.20 두 건 | 200.20 한 건 |
+| A03 | 빈칸 | 행 삭제 |
+| A05 | `oops` | 행 삭제 |
+| 전체 합계 | 475.50 | 275.30 |
 
-</details>
+빈칸과 `oops`는 처음부터 합계에 들어가지 않았습니다. 차액 200.20은 `A02` 한 건과 일치합니다. 두 건의 주문번호가 같아도 실제로 두 번 주문했을 수 있으니, 행을 지우기 전에 주문 내역을 확인하세요.
 
-<details>
-<summary><img src="docs/dont-just-agree.png" width="28" align="absmiddle" alt="">　<strong>Don't Just Agree</strong>　답변의 근거 검토</summary>
+Check My Totals로 납품 목록도 대조할 수 있습니다. 파일명만으로는 CSV에 어떤 열이 있는지 알 수 없으니, 필수 열까지 확인하려면 표의 첫 줄도 함께 보내세요.
 
-> 전체 좌석의 75%가 찼다고 했는데, 작은 방은 10석 중 9석, 큰 방은 50석 중 30석이 찼어. 75%가 맞아?
+[원본 CSV](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/raw.csv) · [수정본 CSV](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/candidate.csv) · [Check My Totals 저장소](https://github.com/Love-Ash/check-my-totals)
 
-75%는 두 방의 점유율을 평균한 값입니다. 전체 좌석을 기준으로 계산하면 60석 중 39석이니 65%입니다.
+### <img src="docs/dont-just-agree.png" width="36" align="absmiddle" alt=""> Don't Just Agree
 
-<p align="center"><img src="https://raw.githubusercontent.com/Love-Ash/dont-just-agree/41b3fc1d934f106fe27b629989e5e895eef5b130/docs/assets/demo.gif" width="720" alt="두 방의 좌석 60개 중 39개를 채운 모습"></p>
+> 전체 좌석의 75%가 찼다고 했잖아. 작은 방은 10석 중 9석, 큰 방은 50석 중 30석이 찼는데 75%가 맞아?
 
-[검산 예제 다섯 가지](https://github.com/Love-Ash/dont-just-agree/blob/main/EXAMPLES.md) · [저장소](https://github.com/Love-Ash/dont-just-agree)
+전체 좌석의 65%가 찼습니다. 큰 방에 좌석이 다섯 배나 많아서, 좌석을 하나씩 셀 때와 방별 점유율을 평균할 때 답이 달라집니다.
 
-</details>
+| 무엇을 물었나 | 계산 | 답 |
+| :--- | :--- | ---: |
+| 전체 좌석 점유율 | 39 ÷ 60 | 65% |
+| 방별 점유율의 평균 | (90% + 60%) ÷ 2 | 75% |
+
+[예제 다섯 가지 더 보기](https://github.com/Love-Ash/dont-just-agree/blob/main/EXAMPLES.md) · [Don't Just Agree 저장소](https://github.com/Love-Ash/dont-just-agree)
 
 ## 설치 방법
 
-터미널에서 카탈로그를 한 번 추가한 뒤, 앱별 설치 명령을 펼쳐 원하는 플러그인만 설치하세요.
-
-<details>
-<summary>PPT 파일 검사에 필요한 Archforge 1.0.0</summary>
-
-Codex와 Claude Code에서 PPT 파일을 직접 검사하려면 [Archforge 1.0.0](https://pypi.org/project/archforge/1.0.0/)을 별도로 설치하세요.
-
-```sh
-python -m pip install archforge==1.0.0
-archforge --version
-```
-
-</details>
+사용하는 앱에 카탈로그를 한 번만 추가하면 됩니다. 세 플러그인 모두 MCP 서버 없이 쓸 수 있습니다.
 
 ### Codex
 
@@ -67,8 +78,7 @@ archforge --version
 codex plugin marketplace add Love-Ash/minash-plugins
 ```
 
-<details>
-<summary>Codex 플러그인 설치 명령</summary>
+원하는 플러그인의 설치 명령을 복사해 실행하세요.
 
 ```sh
 codex plugin add archforge@minash
@@ -82,9 +92,7 @@ codex plugin add check-my-totals@minash
 codex plugin add dont-just-agree@minash
 ```
 
-Check My Totals로 PC의 CSV나 TSV 파일을 비교하려면 Python 3.10 이상이 필요합니다.
-
-</details>
+Check My Totals로 PC의 CSV나 TSV 파일을 비교하려면 Python 3.10 이상이 필요합니다. PPT 파일을 검사하려면 [Archforge CLI](#내-pc의-ppt-파일-검사)를 함께 설치하세요.
 
 ### Claude Code
 
@@ -92,8 +100,7 @@ Check My Totals로 PC의 CSV나 TSV 파일을 비교하려면 Python 3.10 이상
 claude plugin marketplace add Love-Ash/minash-plugins
 ```
 
-<details>
-<summary>Claude Code 플러그인 설치 명령</summary>
+원하는 플러그인의 설치 명령을 복사해 실행하세요.
 
 ```sh
 claude plugin install archforge@minash
@@ -107,22 +114,29 @@ claude plugin install check-my-totals@minash
 claude plugin install dont-just-agree@minash
 ```
 
-Check My Totals는 채팅에 붙여 넣은 두 표를 비교합니다. 같은 ID는 양쪽 표에서 같은 별칭으로 바꿔 주세요.
+Check My Totals를 쓸 때는 두 표에서 몇 행씩 복사해 채팅에 붙여 넣으세요. 주문번호를 가릴 때는 양쪽 표에서 같은 번호를 같은 별칭으로 바꿔 주세요. PPT 파일을 검사하려면 [Archforge CLI](#내-pc의-ppt-파일-검사)를 함께 설치하세요.
 
-</details>
+### 내 PC의 PPT 파일 검사
+
+Codex나 Claude Code를 실행하는 환경에 [Archforge 1.0.0](https://pypi.org/project/archforge/1.0.0/)을 설치하면 `.pptx` 파일을 직접 검사할 수 있습니다.
+
+```sh
+python -m pip install archforge==1.0.0
+archforge --version
+```
 
 ### ChatGPT
 
-ChatGPT 웹에서 `Plugins → Add ZIP file`을 선택하고 아래에서 받은 ZIP 파일을 그대로 올리세요. 계정이나 조직 설정에 따라 메뉴가 보이지 않을 수 있습니다.
+ChatGPT 웹에서 `Plugins → Add ZIP file`을 선택하고 아래에서 받은 ZIP을 그대로 올리세요. 계정이나 조직 설정에 따라 메뉴가 보이지 않을 수 있습니다.
 
 [Archforge](https://github.com/Love-Ash/minash-plugins/raw/refs/heads/main/downloads/archforge.zip) · [Check My Totals](https://github.com/Love-Ash/minash-plugins/raw/refs/heads/main/downloads/check-my-totals.zip) · [Don't Just Agree](https://github.com/Love-Ash/minash-plugins/raw/refs/heads/main/downloads/dont-just-agree.zip)
 
-웹에서는 채팅에 올린 슬라이드 이미지, 표, 답변과 근거만 검토합니다. 업데이트하려면 새 ZIP을 다시 올리세요.
+웹에서는 채팅에 공유한 내용만 검토합니다. Archforge에는 슬라이드 이미지나 문구, 검사 보고서의 일부를 보내세요. 플러그인을 업데이트하려면 새 ZIP을 다시 올리면 됩니다.
 
 ---
 
 <div align="center">
 
-[버전](docs/sources.md) · [개인정보](docs/chatgpt.md) · [문제 신고](https://github.com/Love-Ash/minash-plugins/issues) · [minash.ai](https://minash.ai)
+[버전과 소스 코드](docs/sources.md) · [ChatGPT 개인정보 안내](docs/chatgpt.md) · [문제 신고](https://github.com/Love-Ash/minash-plugins/issues) · [minash.ai](https://minash.ai)
 
 </div>
