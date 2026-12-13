@@ -12,11 +12,11 @@ Archforge는 PPT에서 글자가 겹친 곳을 찾고, Check My Totals는 주문
 [![4 skills](https://img.shields.io/badge/skills-4-2354b8)](#사용-예시)
 [![Plugin licenses MIT](https://img.shields.io/badge/license-MIT-c64325)](docs/sources.md)
 
-[사용 예시](#사용-예시) · [Codex](#codex) · [Claude Code](#claude-code) · [ChatGPT](#chatgpt) · [English](README.md)
+[Codex](#codex) · [Claude Code](#claude-code) · [ChatGPT](#chatgpt) · [English](README.md)
 
 ![2번 슬라이드에서 겹친 수치, 합계 차이 200.20의 원인인 주문 한 행, 전체 좌석 점유율 65%를 확인하는 과정](docs/showcase-ko.gif)
 
-<sub>[슬라이드](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/broken.pptx), [주문표](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/raw.csv), [좌석 점유율](https://github.com/Love-Ash/dont-just-agree/blob/main/README.ko.md) 예제를 그림으로 재구성했습니다.</sub>
+<sub>[슬라이드](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/broken.pptx), [주문표](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/raw.csv), [좌석](https://github.com/Love-Ash/dont-just-agree/blob/main/README.ko.md) 예제를 그림으로 옮겼습니다.</sub>
 
 </div>
 

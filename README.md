@@ -6,17 +6,17 @@
 
 Archforge spots overlapping text in PowerPoint. Check My Totals shows which rows changed a sum. Don’t Just Agree checks an answer against the evidence you give it.
 
-**[Check a deck in your browser](https://love-ash.github.io/archforge/)** · No installation required
+**[Check a deck in your browser](https://love-ash.github.io/archforge/)**
 
 [![3 plugins](https://img.shields.io/badge/plugins-3-b36c08)](docs/sources.md)
 [![4 skills](https://img.shields.io/badge/skills-4-2354b8)](#examples)
 [![Plugin licenses MIT](https://img.shields.io/badge/license-MIT-c64325)](docs/sources.md)
 
-[Examples](#examples) · [Codex](#codex) · [Claude Code](#claude-code) · [ChatGPT](#chatgpt) · [한국어](README.ko.md)
+[Codex](#codex) · [Claude Code](#claude-code) · [ChatGPT](#chatgpt) · [한국어](README.ko.md)
 
 ![Archforge flags overlapping figures on slide 2. One order explains a drop of 200.20. Counting occupied seats gives 65% instead of 75%.](docs/showcase-en.gif)
 
-<sub>Illustrations of the [sample slides](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/broken_en.pptx), [order list](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/raw.csv) and [seating example](https://github.com/Love-Ash/dont-just-agree#are-you-sure-it-was-75).</sub>
+<sub>Illustrations based on the [slides](https://github.com/Love-Ash/archforge/blob/2ea22a78b5a886cfe6bd33f4b7458e8d7ccbf07e/examples/broken_en.pptx), [orders](https://github.com/Love-Ash/check-my-totals/blob/8be1cdd0205c933bb4bed5faeb63671d5011d5ad/practice/raw.csv) and [seat counts](https://github.com/Love-Ash/dont-just-agree#are-you-sure-it-was-75).</sub>
 
 </div>
 
